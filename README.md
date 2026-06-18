@@ -83,17 +83,23 @@ Data-driven Inversion, Occam's razor, Server-ready software
 
 2. Fortran90 (`gfortran` or `ifort`) and MPI (`mpif90` or `mpiifort`) compilers
 
-3. Compiled Parallel Tempering library `pt.f90`
+3. OpenMPI
+    * High Performance Message Passing Library
+    * Strongly recommend to build it for your particular machine
+    * Version 5.0 was tested
+    * [https://www.open-mpi.org/](https://www.open-mpi.org/)
+
+4. Compiled Parallel Tempering library `pt.f90`
     * Parallel Tempering (PT) library (M.Sambridge)
     * [http://www.iearth.edu.au/codes/ParallelTempering/](http://www.iearth.edu.au/codes/ParallelTempering/)
 
-4. Installed `Geopsy`
+5. Installed `Geopsy`
     * Open source software for geophysical research and applications (M.Wathelet)
     * Version 3.X is required
     * Neopsy makes use of the `gpdc` and `gpell` functions (in command line)
     * [https://www.geopsy.org/](https://www.geopsy.org/)
 
-5. Python 3.12 or MATLAB R2025b for plotting results
+6. Python 3.12 or MATLAB R2025b for plotting results
     * Python Libraries: matplotlib, numpy, scipy
     * Install Python dependencies via pip:
 ```bash
