@@ -1,4 +1,4 @@
-# HPC-parallelized Bayesian Inversion for Near-surface Imaging (NEOPSY)
+# NEOPSY: HPC-parallelized Bayesian Inversion for Near-surface Imaging
 
 Multizonal Transdimensional Inversion (MTI) to infer near-surface 1D layered velocity models.
 
