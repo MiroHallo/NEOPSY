@@ -31,6 +31,7 @@
 # =============================================================================
 
 from types import SimpleNamespace
+from typing import Tuple
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +42,7 @@ import numpy as np
 # =============================================================================
 
 # Automatic frequency axis limits
-def fscale(fmin: float, fmax: float) -> tuple[float, float, np.ndarray]:
+def fscale(fmin: float, fmax: float) -> Tuple[float, float, np.ndarray]:
     """
     Return frequency axis limits and intelligent ticks.
 
@@ -49,7 +50,7 @@ def fscale(fmin: float, fmax: float) -> tuple[float, float, np.ndarray]:
         fmin (float): Min frequency [Hz]
         fmax (float): Max frequency [Hz]
     Returns:
-        tuple: amin (float): Min anchored frequency [Hz]
+        Tuple: amin (float): Min anchored frequency [Hz]
                amax (float): Max anchored frequency [Hz]
                fticks: Intelligent ticks [Hz]
     """
@@ -98,7 +99,7 @@ def fscale(fmin: float, fmax: float) -> tuple[float, float, np.ndarray]:
 
 # -----------------------------------------------------------------------------
 def qwl30(depth: np.ndarray, vs: np.ndarray,
-          d30: float = 30.0) -> tuple[float, float]:
+          d30: float = 30.0) -> Tuple[float, float]:
     """
     Computes the Vs30 velocity of a 1D layered velocity model.
 
@@ -107,7 +108,7 @@ def qwl30(depth: np.ndarray, vs: np.ndarray,
         vs (np.ndarray): Shear wave velocity [m/s].
         d30 (float): Depth of interest (standard is 30.0) [m].
     Returns:
-        tuple[float, float]: f30 (frequency) and Vs30 velocity [m/s].
+        Tuple[float, float]: f30 (frequency) and Vs30 velocity [m/s].
     """
     n_layers = len(depth)
 
@@ -139,7 +140,7 @@ def qwl30(depth: np.ndarray, vs: np.ndarray,
 
 # -----------------------------------------------------------------------------
 def respqwl(depth: np.ndarray, vs: np.ndarray, rho: np.ndarray,
-            f: np.ndarray) -> tuple:
+            f: np.ndarray) -> Tuple:
     """
     Computes the amplification factor by quarter-wavelength average velocity.
 
@@ -149,7 +150,7 @@ def respqwl(depth: np.ndarray, vs: np.ndarray, rho: np.ndarray,
         rho (np.ndarray): Density [kg/m3].
         f (np.ndarray): Frequency discretization [Hz].
     Returns:
-        tuple: z_f - QWL depth (np.ndarray).
+        Tuple: z_f - QWL depth (np.ndarray).
                vs_f - QWL velocity (np.ndarray).
                rho_f - QWL density (np.ndarray).
                af - The amplification factor (np.ndarray).
@@ -229,7 +230,7 @@ def respqwl(depth: np.ndarray, vs: np.ndarray, rho: np.ndarray,
 # -----------------------------------------------------------------------------
 def respsh(depth: np.ndarray, vs: np.ndarray, rho: np.ndarray,
            fox: np.ndarray, f: np.ndarray,
-           th: float = 0.0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+           th: float = 0.0) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Returns seismic response of damped soil layers on rock to incident SH-wave.
 
@@ -241,7 +242,7 @@ def respsh(depth: np.ndarray, vs: np.ndarray, rho: np.ndarray,
         f (np.ndarray): Frequency discretization [Hz].
         th (float): Wave incidence angle [deg] (0-60, beware higher angles).
     Returns:
-        tuple[np.ndarray, np.ndarray, np.ndarray]: h1, h2, h3 transfer func.
+        Tuple[np.ndarray, np.ndarray, np.ndarray]: h1, h2, h3 transfer func.
               h1 - "surface to incident SH" transfer function.
               h2 - "surface to borehole" transfer function.
               h3 - "surface to rock outcrop" transfer function.
@@ -499,14 +500,14 @@ def read_pop_headers(pop_prefix: Path) -> SimpleNamespace:
 
 # -----------------------------------------------------------------------------
 # Read DC, ELL, ELA curves (NEOPSY format)
-def read_curves(file: Path) -> tuple[np.ndarray, np.ndarray]:
+def read_curves(file: Path) -> Tuple[np.ndarray, np.ndarray]:
     """
     Read DC, ELL, ELA curves (NEOPSY one file format).
 
     Args:
         file (Path): Path to the file with curves.
     Returns:
-        tuple: data (np.ndarray), f_n (np.ndarray).
+        Tuple: data (np.ndarray), f_n (np.ndarray).
     """
     with open(file, 'r', encoding='utf-8') as f:
         next(f)  # Skip description line
