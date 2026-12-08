@@ -31,6 +31,7 @@
 # =============================================================================
 
 import os
+from typing import Tuple
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -74,7 +75,7 @@ FILENAMES = {
 # =============================================================================
 
 # Automatic frequency axis limits
-def fscale(fmin: float, fmax: float) -> tuple[float, float, np.array]:
+def fscale(fmin: float, fmax: float) -> Tuple[float, float, np.array]:
     """
     Return frequency axis limits and intelligent ticks.
 
@@ -82,7 +83,7 @@ def fscale(fmin: float, fmax: float) -> tuple[float, float, np.array]:
         fmin (float): Min frequency [Hz]
         fmax (float): Max frequency [Hz]
     Returns:
-        tuple: amin (float): Min anchored frequency [Hz]
+        Tuple: amin (float): Min anchored frequency [Hz]
                amax (float): Max anchored frequency [Hz]
                fticks: Intelligent ticks [Hz]
     """
