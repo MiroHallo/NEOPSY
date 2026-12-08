@@ -98,7 +98,7 @@ Data-driven Inversion, Occam's razor, Server-ready software
     * Parallel Tempering (PT) library (M.Sambridge)
     * [http://www.iearth.edu.au/codes/ParallelTempering/](http://www.iearth.edu.au/codes/ParallelTempering/)
 
-6. Python 3.12 or MATLAB R2025b for plotting results
+6. Python 3.8 or higher (tested on 3.8.20 - 3.14.4), or MATLAB R2025b or newer for plotting results
     * Python Libraries: matplotlib, numpy, scipy
     * Install Python dependencies via pip:
 ```bash
@@ -209,10 +209,11 @@ If you use NEOPSY, please cite both the original methodology paper (preferred) a
 > Hallo, M., Imperatori, W., Panzera, F., Fäh, D. (2021). Joint multizonal transdimensional Bayesian inversion of surface wave dispersion and ellipticity curves for local near-surface imaging. Geophysical Journal International, 226 (1), 627-659. [https://doi.org/10.1093/gji/ggab116](https://doi.org/10.1093/gji/ggab116)
 
 ### For the specific software version:
-> Hallo, M. (2026). NEOPSY: HPC-parallelized Bayesian Inversion for Near-surface Imaging (v4.1.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.20174687](https://doi.org/10.5281/zenodo.20174687)
+> Hallo, M. (2026). NEOPSY: HPC-parallelized Bayesian Inversion for Near-surface Imaging (v4.1.2) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.20174687](https://doi.org/10.5281/zenodo.20174687)
 
 ---
 
+<a name="manual"></a>
 ## 10 USER MANUAL
 
 ### OBSERVED DATA
@@ -443,4 +444,5 @@ warnings of information characters (excluded from this list as they are informat
             check if they are non-empty); check if you are using the same settings in
             input.para and data.para in the after-process as in the main run; if nothing helps,
             clean working directory and run the inversion carefully again.
-			
+
+<a href="#manual"><img src="https://img.shields.io/badge/MANUAL%20TOP-grey?style=flat" alt="Manual Top"></a>
